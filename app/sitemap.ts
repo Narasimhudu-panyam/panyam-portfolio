@@ -1,2 +1,13 @@
 import type { MetadataRoute } from 'next';
-export default function sitemap(): MetadataRoute.Sitemap { return [{ url: 'https://your-domain.vercel.app', lastModified: new Date(), changeFrequency: 'monthly', priority: 1 }]; }
+import { siteUrl } from './site-url';
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  return [
+    {
+      url: siteUrl.toString(),
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 1,
+    },
+  ];
+}

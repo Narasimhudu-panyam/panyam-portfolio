@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import { siteUrl } from './site-url';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://panyam-portfolio.vercel.app'),
+  metadataBase: siteUrl,
   title: 'Panyam Lakshmi Narasimhudu | Full Stack Developer',
   description:
     'MCA student and Full Stack Developer building modern web applications and AI-powered solutions using React, Next.js, Python, Flutter, Supabase, and Machine Learning.',
@@ -18,23 +19,23 @@ export const metadata: Metadata = {
     'Supabase',
     'Portfolio',
   ],
-  authors: [{ name: 'Panyam Lakshmi Narasimhudu', url: 'https://panyam-portfolio.vercel.app/' }],
+  authors: [{ name: 'Panyam Lakshmi Narasimhudu', url: siteUrl }],
   creator: 'Panyam Lakshmi Narasimhudu',
   publisher: 'Panyam Lakshmi Narasimhudu',
   alternates: {
-    canonical: 'https://panyam-portfolio.vercel.app/',
+    canonical: '/',
   },
   openGraph: {
     title: 'Panyam Lakshmi Narasimhudu | Full Stack Developer',
     description:
       'MCA student and Full Stack Developer building modern web applications and AI-powered solutions using React, Next.js, Python, Flutter, Supabase, and Machine Learning.',
-    url: 'https://panyam-portfolio.vercel.app/',
+    url: '/',
     siteName: 'Panyam Lakshmi Narasimhudu Portfolio',
     locale: 'en_US',
     type: 'website',
     images: [
       {
-        url: 'https://panyam-portfolio.vercel.app/og-image.png',
+        url: '/og-image.png',
         width: 1200,
         height: 630,
         alt: 'Panyam Lakshmi Narasimhudu - Full Stack Developer Portfolio',
@@ -46,7 +47,7 @@ export const metadata: Metadata = {
     title: 'Panyam Lakshmi Narasimhudu | Full Stack Developer',
     description:
       'MCA student and Full Stack Developer building modern web applications and AI-powered solutions using React, Next.js, Python, Flutter, Supabase, and Machine Learning.',
-    images: ['https://panyam-portfolio.vercel.app/og-image.png'],
+    images: ['/og-image.png'],
   },
   robots: {
     index: true,

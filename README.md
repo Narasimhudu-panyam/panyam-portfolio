@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:3000`.
+Open `https://localhost:3000`. The development server uses Next.js's locally trusted HTTPS certificate. For access from another device by LAN IP, that device also needs to trust a certificate issued for that IP.
 
 ## Features
 
@@ -29,4 +29,5 @@ Open `http://localhost:3000`.
 1. Push the feature branch to GitHub and open a pull request.
 2. Import the repository in [Vercel](https://vercel.com/new).
 3. Configure the EmailJS environment variables in the deployment settings.
-4. Check the canonical URL in `app/layout.tsx` and `app/sitemap.ts` before production deployment.
+4. Set `NEXT_PUBLIC_SITE_URL` to the HTTPS URL assigned to the deployment. The metadata and sitemap use this value, defaulting to `https://panyam-portfolio.vercel.app`.
+5. For a custom domain, add it to the Vercel project and point its DNS records to Vercel so the platform can issue its SSL certificate.

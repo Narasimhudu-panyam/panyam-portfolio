@@ -1,3 +1,6 @@
+'use client';
+
+import { useState } from 'react';
 import { BriefcaseBusiness, GraduationCap, Award } from 'lucide-react';
 import { Reveal } from '@/components/motion';
 
@@ -19,6 +22,12 @@ const education = [
 ];
 
 export function Journey() {
+  const [activeGpa, setActiveGpa] = useState<Record<number, boolean>>({});
+
+  const toggleGpa = (index: number) => {
+    setActiveGpa((prev) => ({ ...prev, [index]: !prev[index] }));
+  };
+
   return (
     <section id="journey" className="section grid gap-16 lg:grid-cols-2">
       {/* Experience */}
@@ -42,9 +51,9 @@ export function Journey() {
                   Jan 2024 – May 2024
                 </p>
               </div>
-              <h3 className="mt-3 text-xl font-semibold text-white">Python Full Stack Development Intern</h3>
-              <p className="mt-1 text-sm font-medium text-slate-300">Sattva Infotech</p>
-              <p className="mt-4 text-xs sm:text-sm leading-6 text-slate-300">
+              <h3 className="mt-3 text-xl font-semibold text-[#18324A]">Python Full Stack Development Intern</h3>
+              <p className="mt-1 text-sm font-medium text-[#496779]">Sattva Infotech</p>
+              <p className="mt-4 text-xs sm:text-sm leading-6 text-[#496779]">
                 Developed and maintained responsive web pages following MVC design principles, built backend Python components, and collaborated in an Agile team setting to deliver scalable features.
               </p>
             </article>
@@ -62,28 +71,41 @@ export function Journey() {
           </h2>
         </Reveal>
         <div className="mt-10 space-y-4">
-          {education.map((item, i) => (
-            <Reveal key={item.org} delay={i * 0.12}>
-              <article className="journey-card relative overflow-hidden rounded-2xl border p-6 shadow-lg transition duration-300 hover:-translate-y-1">
-                <div className="absolute inset-y-0 left-0 w-1.5 bg-gradient-to-b from-violet-400 to-cyan-300" />
-                <div className="flex gap-4 sm:gap-5">
-                  <span className="mt-0.5 shrink-0 rounded-xl border border-cyan-300/30 bg-cyan-400/10 p-2.5 text-cyan-300">
-                    <GraduationCap size={22} />
-                  </span>
-                  <div>
-                    <span className="text-xs font-semibold text-cyan-300">{item.years}</span>
-                    <h3 className="mt-1 text-lg font-semibold text-white">{item.title}</h3>
-                    <p className="text-sm font-medium text-slate-300">{item.org}</p>
-                    <p className="mt-3 text-xs leading-5 text-slate-400">{item.coursework}</p>
-                    <div className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-cyan-300/40 bg-cyan-400/15 px-2.5 py-1 text-xs font-semibold text-cyan-100 shadow-sm">
-                      <Award size={13} className="text-cyan-300" />
-                      <span>{item.meta}</span>
+          {education.map((item, i) => {
+            const isSelected = Boolean(activeGpa[i]);
+            return (
+              <Reveal key={item.org} delay={i * 0.12}>
+                <article className="journey-card relative overflow-hidden rounded-2xl border p-6 shadow-lg transition duration-300 hover:-translate-y-1">
+                  <div className="absolute inset-y-0 left-0 w-1.5 bg-gradient-to-b from-[#f8c95c] to-[#e76f51]" />
+                  <div className="flex gap-4 sm:gap-5">
+                    <span className="mt-0.5 shrink-0 rounded-xl border border-[#168DAB]/30 bg-[#e5f5f9] p-2.5 text-[#168DAB]">
+                      <GraduationCap size={22} />
+                    </span>
+                    <div>
+                      <span className="text-xs font-semibold text-[#168DAB]">{item.years}</span>
+                      <h3 className="mt-1 text-lg font-semibold text-[#18324A]">{item.title}</h3>
+                      <p className="text-sm font-medium text-[#496779]">{item.org}</p>
+                      <p className="mt-3 text-xs leading-5 text-[#587184]">{item.coursework}</p>
+                      <button
+                        type="button"
+                        onClick={() => toggleGpa(i)}
+                        title="Click to toggle GPA highlight"
+                        aria-label={`Toggle highlight for ${item.meta}`}
+                        className={`mt-4 inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold transition-all duration-200 select-none shadow-sm ${
+                          isSelected
+                            ? 'border-[#168DAB] bg-[#168DAB] text-white ring-2 ring-[#168DAB]/30 scale-105'
+                            : 'border-[#168DAB]/35 bg-[#e0f4f8] text-[#0d596c] hover:border-[#168DAB] hover:bg-[#168DAB] hover:text-white'
+                        }`}
+                      >
+                        <Award size={14} className={isSelected ? 'text-white' : 'text-[#168DAB]'} />
+                        <span className="font-extrabold tracking-wide">{item.meta}</span>
+                      </button>
                     </div>
                   </div>
-                </div>
-              </article>
-            </Reveal>
-          ))}
+                </article>
+              </Reveal>
+            );
+          })}
         </div>
       </div>
     </section>

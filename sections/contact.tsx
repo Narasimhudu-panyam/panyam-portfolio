@@ -61,22 +61,22 @@ export function Contact() {
   return (
     <section id="contact" className="section">
       <Reveal>
-        <div className="relative overflow-hidden rounded-3xl border border-cyan-200/20 bg-gradient-to-br from-violet-900/50 via-[#0a1124] to-cyan-950/40 p-7 shadow-[0_30px_100px_rgba(34,211,238,.08)] sm:p-12">
-          <div className="absolute -right-12 -top-20 h-64 w-64 rounded-full bg-cyan-400/20 blur-[80px]" />
+        <div className="contact-panel relative overflow-hidden rounded-3xl border p-7 shadow-[0_20px_65px_rgba(24,50,74,.09)] sm:p-12">
+          <div className="absolute -right-12 -top-20 h-64 w-64 rounded-full bg-[#8BD8FA]/40 blur-[80px]" />
           <p className="eyebrow">07 — Contact</p>
           <div className="relative grid gap-12 lg:grid-cols-[.9fr_1.1fr]">
             <div>
               <h2 className="section-title">
                 Let&apos;s make the
                 <br />
-                <span className="gradient-text">next thing count.</span>
+                <span className="text-[#168DAB]">next thing count.</span>
               </h2>
               <p className="mt-6 max-w-md leading-7 text-slate-300">
                 Have a role, a product idea, or an interesting problem? I&apos;d love to hear about it.
               </p>
               <div className="mt-9 space-y-4 text-sm text-slate-300">
                 <a
-                  className="flex items-center gap-3 transition hover:text-cyan-200"
+                  className="flex items-center gap-3 transition hover:text-[#168DAB]"
                   href="mailto:plnarashima0@gmail.com"
                   aria-label="Email Panyam Lakshmi Narasimhudu"
                 >
@@ -84,7 +84,7 @@ export function Contact() {
                   plnarashima0@gmail.com
                 </a>
                 <a
-                  className="flex items-center gap-3 transition hover:text-cyan-200"
+                  className="flex items-center gap-3 transition hover:text-[#168DAB]"
                   href="https://www.linkedin.com/in/panyam-lakshmi-narasimhudu"
                   target="_blank"
                   rel="noreferrer"
@@ -94,7 +94,7 @@ export function Contact() {
                   LinkedIn
                 </a>
                 <a
-                  className="flex items-center gap-3 transition hover:text-cyan-200"
+                  className="flex items-center gap-3 transition hover:text-[#168DAB]"
                   href="https://github.com/Narasimhudu-panyam"
                   target="_blank"
                   rel="noreferrer"
@@ -113,7 +113,7 @@ export function Contact() {
             <div>
               <form
                 onSubmit={submit}
-                className="grid gap-4 rounded-2xl border border-white/15 bg-slate-950/45 p-5 shadow-xl shadow-black/20 sm:p-6"
+                className="contact-form grid gap-4 rounded-2xl border p-5 shadow-sm sm:p-6"
               >
                 <label className="text-xs font-medium text-slate-300">
                   Name
@@ -121,7 +121,7 @@ export function Contact() {
                     required
                     minLength={2}
                     name="name"
-                    className="mt-2 w-full rounded-xl border border-white/10 bg-white/[.06] px-4 py-3 text-sm text-white outline-none placeholder:text-slate-500 focus:border-cyan-300/60"
+                    className="mt-2 w-full rounded-xl border px-4 py-3 text-sm outline-none"
                     placeholder="Your name"
                   />
                 </label>
@@ -131,7 +131,7 @@ export function Contact() {
                     required
                     type="email"
                     name="email"
-                    className="mt-2 w-full rounded-xl border border-white/10 bg-white/[.06] px-4 py-3 text-sm text-white outline-none placeholder:text-slate-500 focus:border-cyan-300/60"
+                    className="mt-2 w-full rounded-xl border px-4 py-3 text-sm outline-none"
                     placeholder="you@company.com"
                   />
                 </label>
@@ -141,18 +141,18 @@ export function Contact() {
                     required
                     name="message"
                     rows={4}
-                    className="mt-2 w-full resize-none rounded-xl border border-white/10 bg-white/[.06] px-4 py-3 text-sm text-white outline-none placeholder:text-slate-500 focus:border-cyan-300/60"
+                    className="mt-2 w-full resize-none rounded-xl border px-4 py-3 text-sm outline-none"
                     placeholder="Tell me about your project..."
                   />
                 </label>
                 <button
                   disabled={status === 'sending'}
-                  className="rounded-xl bg-gradient-to-r from-white to-cyan-100 px-4 py-3 text-sm font-semibold text-slate-950 transition hover:shadow-lg hover:shadow-cyan-400/20 disabled:cursor-not-allowed disabled:opacity-70"
+                  className="rounded-xl px-4 py-3 text-sm font-semibold transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-70"
                   type="submit"
                 >
                   {status === 'sending' ? (
                     <span className="inline-flex items-center gap-2">
-                      <span className="h-4 w-4 animate-spin rounded-full border-2 border-slate-950 border-t-transparent" />
+                      <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
                       Sending...
                     </span>
                   ) : (

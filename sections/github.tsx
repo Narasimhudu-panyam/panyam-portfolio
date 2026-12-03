@@ -96,7 +96,7 @@ export function GitHub() {
                     </p>
                   </div>
                   <div className="mt-4 flex items-center gap-4 border-t border-[#168DAB]/10 pt-3 text-xs text-[#587184]">
-                    <span className="flex items-center gap-1.5 font-medium text-slate-300">
+                    <span className="flex items-center gap-1.5 font-medium text-[#426276]">
                       <span className="h-2 w-2 rounded-full bg-[#168DAB]" />
                       {repo.language || 'Code'}
                     </span>
@@ -105,7 +105,7 @@ export function GitHub() {
                       {repo.stargazers_count}
                     </span>
                     <span className="flex items-center gap-1">
-                      <GitFork size={13} className="text-slate-400" />
+                      <GitFork size={13} className="text-[#587184]" />
                       {repo.forks_count}
                     </span>
                   </div>

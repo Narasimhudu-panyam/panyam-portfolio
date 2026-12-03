@@ -36,18 +36,18 @@ export function Journey() {
           <p className="eyebrow">05 — Experience</p>
           <h2 className="section-title">
             Work that<br />
-            <span className="gradient-text">compounds.</span>
+            <span className="text-[#168DAB]">compounds.</span>
           </h2>
         </Reveal>
         <Reveal delay={0.15}>
           <div className="relative mt-10 border-l-2 border-[#168DAB]/30 pl-7">
-            <span className="absolute -left-2 top-1 grid h-4 w-4 place-items-center rounded-full bg-cyan-300 ring-8 ring-cyan-300/10" />
+            <span className="absolute -left-2 top-1 grid h-4 w-4 place-items-center rounded-full bg-[#168DAB] ring-8 ring-[#168DAB]/15" />
             <article className="journey-card rounded-2xl border p-6 transition duration-300 hover:-translate-y-1">
-              <div className="flex items-center gap-3 text-cyan-200">
-                <span className="rounded-xl bg-violet-500/20 p-2 text-cyan-300">
+              <div className="flex items-center gap-3 text-[#168DAB]">
+                <span className="rounded-xl border border-[#168DAB]/30 bg-[#e5f5f9] p-2 text-[#168DAB]">
                   <BriefcaseBusiness size={18} />
                 </span>
-                <p className="text-xs font-semibold uppercase tracking-wider text-cyan-300">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#168DAB]">
                   Jan 2024 – May 2024
                 </p>
               </div>
@@ -67,7 +67,7 @@ export function Journey() {
           <p className="eyebrow">06 — Education</p>
           <h2 className="section-title">
             Always<br />
-            <span className="gradient-text">learning.</span>
+            <span className="text-[#168DAB]">learning.</span>
           </h2>
         </Reveal>
         <div className="mt-10 space-y-4">
